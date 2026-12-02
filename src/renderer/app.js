@@ -1117,6 +1117,16 @@ function renderToolbar() {
             { label: 'Auto-pull…', icon: 'pull', hint: autoCfg(r.path)?.on ? `every ${autoCfg(r.path).minutes} min` : 'off', action: () => autoPullDialog(r) },
             ...addMenu(),
           ]),
+        oncontextmenu: (e) => {
+          e.preventDefault();
+          const name = base(r.path);
+          menu(e.clientX, e.clientY, [
+            { label: 'Copy repository name', icon: 'copy', action: () => (api.copy(name), toast('Copied ' + name)) },
+            { label: 'Copy path', icon: 'copy', action: () => (api.copy(r.path), toast('Copied the path')) },
+            '-',
+            { label: 'Reveal in Finder', icon: 'folder', action: () => api.reveal(r.path) },
+          ]);
+        },
       },
       h('span', { class: 't' }, base(r.path)),
       icon('caret', 12)
